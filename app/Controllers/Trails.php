@@ -12,4 +12,14 @@ class Trails extends BaseController
 
         return view('trails/index', ['trails' => $model->findAll()]);
     }
+     public function show(int $id)
+    {
+        $trail = (new TrailModel())->find($id);
+
+        if ($trail === null) {
+            throw \CodeIgniter\Exceptions\PageNotFoundException::forPageNotFound();
+        }
+
+        return view('trails/show', ['trail' => $trail]);
+    }
 }

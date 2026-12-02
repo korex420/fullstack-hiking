@@ -19,6 +19,7 @@
                         <p><?= esc($trail['description']) ?></p>
                         <span class="badge bg-success"><?= esc($trail['difficulty']) ?></span>
                         <span><?= esc($trail['length_km']) ?> km</span>
+                        <a href="<?= site_url('trails/' . $trail['id']) ?>" class="btn btn-sm btn-outline-success d-block mt-3">View trail</a>
                     </div>
                 </div>
             </div>
