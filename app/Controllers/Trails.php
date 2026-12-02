@@ -22,4 +22,19 @@ class Trails extends BaseController
 
         return view('trails/show', ['trail' => $trail]);
     }
+        public function search()
+    {
+        $term  = trim((string) $this->request->getGet('q'));
+        $model = new TrailModel();
+
+        if ($term !== '') {
+            $model->groupStart()
+                ->like('name', $term)
+                ->orLike('location', $term)
+                ->orLike('difficulty', $term)
+                ->groupEnd();
+        }
+
+        return $this->response->setJSON(array_map('intval', array_column($model->findAll(), 'id')));
+    }
 }
