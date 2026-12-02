@@ -8,6 +8,17 @@
 </head>
 <body>
 <div class="container py-4">
+    <div class="text-end">
+    <?php if (session('user_id')): ?>
+        Hi, <?= esc(session('user_name')) ?>
+        <form method="post" action="<?= site_url('logout') ?>" class="d-inline">
+            <?= csrf_field() ?>
+            <button class="btn btn-link">Log out</button>
+        </form>
+    <?php else: ?>
+        <a href="<?= site_url('login') ?>">Log in</a> | <a href="<?= site_url('register') ?>">Register</a>
+    <?php endif; ?>
+</div>
     <h1 class="mb-3">Trails</h1>
     <button id="near-me" class="btn btn-success mb-2">Find trails near me</button>
     <p id="status" class="text-muted"></p>
